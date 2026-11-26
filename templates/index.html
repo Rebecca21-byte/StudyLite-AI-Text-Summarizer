@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyLite – AI-Powered Text Summarizer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <span class="brand-logo">StudyLite</span>
+      <span class="brand-tag">AI Study Assistant</span>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="container">
+    <header class="hero">
+      <h1>Turn Long Text Into Clear Notes.</h1>
+      <p class="subtitle">
+        Paste lengthy textbook paragraphs, lecture notes, or study materials below.
+        StudyLite uses Generative AI to create short, easy-to-understand summaries.
+      </p>
+    </header>
+
+    <section class="card">
+      <!-- Input Area -->
+      <div class="input-header">
+        <label for="inputText">Your Study Material</label>
+        <span id="charCount" class="char-count">0 characters</span>
+      </div>
+
+      <textarea
+        id="inputText"
+        rows="9"
+        placeholder="Paste your textbook paragraph, lecture notes, or article here..."
+      ></textarea>
+
+      <!-- Summary Length Options -->
+      <div class="controls-row">
+        <div class="length-group" role="radiogroup" aria-label="Summary Length">
+          <span class="group-label">Summary Length:</span>
+          <label class="length-option">
+            <input type="radio" name="summaryLength" value="short" />
+            <span>Short</span>
+          </label>
+          <label class="length-option">
+            <input type="radio" name="summaryLength" value="medium" checked />
+            <span>Medium</span>
+          </label>
+          <label class="length-option">
+            <input type="radio" name="summaryLength" value="detailed" />
+            <span>Detailed</span>
+          </label>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="button-group">
+          <button id="clearBtn" type="button" class="btn btn-secondary">Clear</button>
+          <button id="summarizeBtn" type="button" class="btn btn-primary">Summarize Text</button>
+        </div>
+      </div>
+
+      <!-- Error Message Box -->
+      <div id="errorBox" class="error-box hidden" role="alert"></div>
+
+      <!-- Loading Indicator -->
+      <div id="loadingBox" class="loading-box hidden">
+        <span class="spinner" aria-hidden="true"></span>
+        <span>Generating your summary with AI...</span>
+      </div>
+    </section>
+
+    <!-- Result Section -->
+    <section id="resultSection" class="card result-card hidden">
+      <div class="result-header">
+        <h2>AI-Generated Summary</h2>
+        <button id="copyBtn" type="button" class="btn btn-outline">Copy Summary</button>
+      </div>
+      <div id="summaryOutput" class="summary-output"></div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
